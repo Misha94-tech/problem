@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dot Product</title>
+</head>
+<body>
+  <script>
+    function dotProduct(v1, v2) {
+      let result = 0;
+      for (let i = 0; i < v1.length; i++) {
+        result += v1[i] * v2[i];
+      }
+      return result;
+    }
+
+    const vectors = [
+      { v1: [1, 2], v2: [-2, 1] }, // Orthogonal
+      { v1: [2, 3], v2: [4, 5] }   // Not orthogonal
+    ];
+
+    for (let i = 0; i < vectors.length; i++) {
+      const ps = dotProduct(vectors[i].v1, vectors[i].v2);
+      if (ps === 0) {
+        console.log(`Pair ${i + 1}: Orthogonal`);
+      } else {
+        console.log(`Pair ${i + 1}: Not orthogonal`);
+      }
+    }
+  </script>
+</body>
+</html>
